@@ -314,3 +314,29 @@ body{background:var(--hb-bg)!important;color:#f6f8fb;font-family:'DM Sans',sans-
 .hoard-trade-controls select{width:100%;border:1px solid #ffffff25;border-radius:6px;background:#101a24;color:#f5f7fa;padding:9px;font-size:9px}
 .hoard-nav .iekdJb{font-size:10px}
 @media(max-width:700px){.hoard-nav .iekdJb{font-size:8px}.hoard-ai-toggle{font-size:8px}}
+
+
+/* Expanded table layout for six-player matches */
+.hoard-play{grid-template-columns:minmax(0,1.9fr) minmax(300px,.72fr);gap:26px}
+.hoard-board{padding:14px}
+.hoard-grid-40{min-height:760px;max-width:100%;margin:0 auto}
+.hoard-grid-40 .hoard-tile{padding:7px 4px}
+.hoard-grid-40 .hoard-tile>i{font-size:clamp(15px,1.75vw,25px)}
+.hoard-grid-40 .hoard-tile>b{font-size:clamp(6px,.72vw,9px)}
+.hoard-grid-40 .hoard-occupants{gap:2px;flex-wrap:wrap;justify-content:center;max-width:95%}
+.hoard-grid-40 .hoard-occupants i{width:clamp(11px,1.05vw,16px);height:clamp(11px,1.05vw,16px);font-size:clamp(6px,.65vw,9px)}
+.hoard-player small{line-height:1.35}
+.hoard-player strong{white-space:nowrap}
+@media(max-width:1150px){
+ .hoard-play{grid-template-columns:minmax(0,1fr);gap:16px}
+ .hoard-grid-40{min-height:620px}
+}
+@media(max-width:900px){
+ .hoard-grid-40{min-height:500px}
+}
+@media(max-width:700px){
+ .hoard-board{padding:5px}
+ .hoard-grid-40{min-height:0;aspect-ratio:1.08/1}
+ .hoard-grid-40 .hoard-occupants{gap:0;max-width:100%}
+ .hoard-grid-40 .hoard-occupants i{width:9px;height:9px;font-size:5px}
+}
