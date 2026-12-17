@@ -302,3 +302,15 @@ body{background:var(--hb-bg)!important;color:#f6f8fb;font-family:'DM Sans',sans-
  .hoard-grid-40 .hoard-board-center>small,.hoard-grid-40 .hoard-board-center p{font-size:4px}
  .hoard-grid-40 .hoard-board-center section b{width:15px;height:15px;font-size:8px}
 }
+
+
+/* AI, auction, trade and wallet controls */
+.hoard-ai-toggle{display:flex;align-items:center;gap:9px;margin:16px 0;color:#b7c3ce;font-size:10px;font-weight:700}
+.hoard-ai-toggle input{accent-color:#f4bf55;width:15px;height:15px}
+.hoard-auction-actions{display:flex;gap:9px;margin-top:10px}
+.hoard-auction-actions>*{flex:1}
+.hoard-auction-actions .hoard-upgrade{margin:0}
+.hoard-trade-controls{display:grid;gap:7px;margin-top:10px}
+.hoard-trade-controls select{width:100%;border:1px solid #ffffff25;border-radius:6px;background:#101a24;color:#f5f7fa;padding:9px;font-size:9px}
+.hoard-nav .iekdJb{font-size:10px}
+@media(max-width:700px){.hoard-nav .iekdJb{font-size:8px}.hoard-ai-toggle{font-size:8px}}
