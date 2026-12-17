@@ -75,7 +75,6 @@ const Home:NextPage=()=>{
  const [chosen,setChosen]=useState([0,1]); const [count,setCount]=useState(2); const [game,setGame]=useState<Game|null>(null); const [focus,setFocus]=useState(0); const [rolling,setRolling]=useState(false); const [showBop,setShowBop]=useState(false); const [showRules,setShowRules]=useState(false); const [againstAI,setAgainstAI]=useState(true); const [tradeTarget,setTradeTarget]=useState(1);
  const coordsWithIndex=useMemo(()=>coords.map((coord,index)=>({coord,index})),[]);
  const current=game?.players[game.turn]; const tradeTargetId=game?.players.some(p=>p.id===tradeTarget&&p.active&&p.id!==current?.id)?tradeTarget:game?.players.find(p=>p.active&&p.id!==current?.id)?.id??tradeTarget; const focused=TILES[focus]; const owner=game?.owned[focus];
- const toggle=(id:number)=>setChosen(old=>old.includes(id)?(old.length>2?old.filter(x=>x!==id):old):(old.length<4?[...old,id]:old));
  const passTurn=(s:Game)=>{
    const active=s.players.filter(p=>p.active); if(active.length<=1||s.round>=30){const winner=[...active].sort((a,b)=>(b.cash+b.properties.reduce((n,id)=>n+(TILES[id].price||0),0))-(a.cash+a.properties.reduce((n,id)=>n+(TILES[id].price||0),0)))[0];s.phase="finished";s.winner=winner?.id??0;s.message=winner?winner.name+" wins the city!":"The game is over.";s.feed=addFeed(s.feed,s.message);return s;}
    let next=(s.turn+1)%s.players.length; while(!s.players[next].active) next=(next+1)%s.players.length;
