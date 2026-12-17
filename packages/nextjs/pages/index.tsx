@@ -116,7 +116,7 @@ const Home:NextPage=()=>{
      if(p.inJail){if(doubles){p.inJail=false;p.jailTurns=0;p.doubles=0;s.message=p.name+" rolled doubles and escaped jail!";s.feed=addFeed(s.feed,s.message);move(s,p,a+b);}else{p.jailTurns+=1;if(p.jailTurns>=3){p.cash-=50;p.inJail=false;p.jailTurns=0;s.message=p.name+" paid 50 credits after three failed jail rolls.";move(s,p,a+b);}else{s.message=p.name+" did not roll doubles. Jail turn "+p.jailTurns+" of 3.";s.phase="manage";}}return s;}
      p.doubles=doubles?p.doubles+1:0;
      if(p.doubles>=3){sendToJail(s,p,"rolled doubles three times in a row");return s;}
-     s.message=p.name+" rolled "+a+" + "+b+(doubles+" (doubles!)")+". ";move(s,p,a+b);
+     s.message=p.name+" rolled "+a+" + "+b+(doubles?" (doubles!)":"")+". ";move(s,p,a+b);
      if(doubles&&!p.inJail&&p.active&&s.phase!=="buy"){s.phase="roll";s.message+="Doubles! Roll again.";}else if(doubles&&!p.inJail&&p.active&&s.phase==="buy"){s.message+=" Doubles! Buy or pass, then roll again."; }
      return s;});setRolling(false);},450);
  };
