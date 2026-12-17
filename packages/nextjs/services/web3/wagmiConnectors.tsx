@@ -1,12 +1,5 @@
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
-import {
-  braveWallet,
-  coinbaseWallet,
-  ledgerWallet,
-  metaMaskWallet,
-  rainbowWallet,
-  walletConnectWallet,
-} from "@rainbow-me/rainbowkit/wallets";
+import { braveWallet, metaMaskWallet, rainbowWallet, walletConnectWallet } from "@rainbow-me/rainbowkit/wallets";
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
 import { alchemyProvider } from "wagmi/providers/alchemy";
@@ -33,9 +26,7 @@ export const appChains = configureChains(
     publicProvider(),
   ],
   {
-    // We might not need this checkout https://github.com/scaffold-eth/scaffold-eth-2/pull/45#discussion_r1024496359, will test and remove this before merging
     stallTimeout: 3_000,
-    // Sets pollingInterval if using chain's other than local hardhat chain
     ...(configuredNetwork.id !== chains.hardhat.id
       ? {
           pollingInterval: scaffoldConfig.pollingInterval,
@@ -44,14 +35,29 @@ export const appChains = configureChains(
   },
 );
 
-const walletsOptions = { chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId };
+const hasWalletConnectProjectId = scaffoldConfig.walletConnectProjectId.length > 0;
+
 const wallets = [
-  metaMaskWallet({ ...walletsOptions, shimDisconnect: true }),
-  walletConnectWallet(walletsOptions),
-  ledgerWallet(walletsOptions),
-  braveWallet(walletsOptions),
-  coinbaseWallet({ ...walletsOptions, appName: "scaffold-eth-2" }),
-  rainbowWallet(walletsOptions),
+  metaMaskWallet(
+    hasWalletConnectProjectId
+      ? {
+          chains: appChains.chains,
+          projectId: scaffoldConfig.walletConnectProjectId,
+          shimDisconnect: true,
+        }
+      : {
+          chains: appChains.chains,
+          walletConnectVersion: "1",
+          shimDisconnect: true,
+        },
+  ),
+  braveWallet({ chains: appChains.chains }),
+  ...(hasWalletConnectProjectId
+    ? [
+        rainbowWallet({ chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId }),
+        walletConnectWallet({ chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId }),
+      ]
+    : []),
   ...(configuredNetwork.id === chains.hardhat.id || !onlyLocalBurnerWallet
     ? [burnerWalletConfig({ chains: [appChains.chains[0]] })]
     : []),

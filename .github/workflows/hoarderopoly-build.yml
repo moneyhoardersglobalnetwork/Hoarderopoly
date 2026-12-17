@@ -1,0 +1,31 @@
+name: Hoarderopoly Build and Rewards Tests
+
+on:
+  push:
+    branches:
+      - codex/hoarderopoly-rebuild
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: yarn
+      - name: Enable Yarn
+        run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Compile contracts
+        run: yarn compile
+      - name: Test contracts
+        run: yarn hardhat:test
+      - name: Check Next.js types
+        run: yarn next:check-types
+      - name: Build Next.js
+        run: yarn workspace @se-2/nextjs build

@@ -219,7 +219,7 @@ export const Board = () => {
                 </div>
               </div>
               {gridData &&
-                gridData.map((item, index) => (
+                gridData.map((item: any, index: number) => (
                   <div
                     key={index}
                     className={
