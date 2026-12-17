@@ -80,7 +80,7 @@ const Home: NextPage = () => {
         const p = s.players[s.turn]; const a = 1 + Math.floor(Math.random()*6); const b = 1 + Math.floor(Math.random()*6); const before = p.position;
         p.position = (p.position + a + b) % TILES.length;
         if (p.position < before) { p.cash += 200; s.feed = feed(s.feed,p.name + " passed Hoarder HQ and collected 200 credits."); }
-        s.dice = [a,b]; const tile = TILES[p.position]; s.message = p.name + " rolled " + a + " + " + b + " and landed on " + tile.name + "."; s.feed = feed(s.feed,s.message); setFocus(p.position);
+        s.dice = [a,b]; const tile = TILES[p.position]; s.message = p.name + " rolled " + a + " + " + b + " and landed on " + tile.name + "."; s.feed = feed(s.feed,s.message);
         const held = s.owned[p.position];
         if (tile.kind === "property" && !held) s.phase = "buy";
         else if (tile.kind === "property" && held && held.owner !== p.id) {
