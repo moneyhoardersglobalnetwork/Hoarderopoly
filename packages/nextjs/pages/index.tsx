@@ -70,7 +70,7 @@ const coords:[number,number][]=[
 const fmt=(n:number)=>n.toLocaleString("en-US");
 const addFeed=(items:string[],message:string)=>[message,...items].slice(0,7);
 const makeGame=(ids:number[]):Game=>{
- const players=ids.map(id=>({id,name:CHARACTERS[id].name,avatar:CHARACTERS[id].avatar,color:CHARACTERS[id].color,cash:1500,position:0,properties:[],active:true,inJail:false,jailTurns:0,doubles:0,getOutCard:false,ai:false,openingRoll:0}));
+ const players=ids.map((characterId,id)=>({id,name:CHARACTERS[characterId].name,avatar:CHARACTERS[characterId].avatar,color:CHARACTERS[characterId].color,cash:1500,position:0,properties:[],active:true,inJail:false,jailTurns:0,doubles:0,getOutCard:false,ai:false,openingRoll:0}));
  const rollOpening=()=>players.forEach(p=>{p.openingRoll=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);});
  rollOpening();let highest=Math.max(...players.map(p=>p.openingRoll));let tied=players.filter(p=>p.openingRoll===highest);
  while(tied.length>1){tied.forEach(p=>{p.openingRoll=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);});highest=Math.max(...tied.map(p=>p.openingRoll));tied=tied.filter(p=>p.openingRoll===highest);}
