@@ -30,7 +30,7 @@ const Properties: NextPage = () => {
       <div className="flex flex-col items-center">
         <h1 className="text-3xl mt-5">Your Properties</h1>
         {playerProperties &&
-          playerProperties.map((item, index) => (
+          playerProperties.map((item: any, index: number) => (
             <div key={index} className="">
               <p>ID: {gridData && gridData[item?.toString() as any]?.id.toString()}</p>
               <p>Rent: {gridData && +gridData[item?.toString() as any]?.rent.toString() / 10 ** 18} Coins</p>
