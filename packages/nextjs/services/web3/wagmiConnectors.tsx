@@ -5,6 +5,7 @@ import {
   ledgerWallet,
   metaMaskWallet,
   rainbowWallet,
+  walletConnectWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
