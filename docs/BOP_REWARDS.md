@@ -19,7 +19,7 @@ Set these variables in the deployer's private environment; do not commit them:
 
 - `BOP_TOKEN_ADDRESS`: verified BOP ERC-20 address on Polygon.
 - `HOARDEROPOLY_REWARD_SIGNER`: dedicated backend signer address that will attest verified matches.
-- `HOARDEROPOLY_MAX_REWARD_BOP`: maximum BOP per match (defaults to 25 tokens, 18 decimals).
+- `HOARDEROPOLY_MAX_REWARD_BASE_UNITS`: maximum reward per match expressed in the BOP token's smallest units. Check `decimals()` on the verified token contract first.
 
 Then, after independently verifying the token and signer addresses and deciding the initial reward budget:
 
