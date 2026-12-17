@@ -51,9 +51,15 @@ const wallets = [
 /**
  * wagmi connectors for the wagmi context
  */
-export const wagmiConnectors = connectorsForWallets([
+export const wagmiConnectors = connectorsForWallets(
+  [
+    {
+      groupName: "Supported Wallets",
+      wallets,
+    },
+  ],
   {
-    groupName: "Supported Wallets",
-    wallets,
+    appName: "Hoarderopoly",
+    projectId: scaffoldConfig.walletConnectProjectId,
   },
-]);
+);
