@@ -3,7 +3,7 @@ import { expect } from "chai";
 
 describe("HoarderopolyRewards", () => {
   it("pays a funded, signed match reward once and blocks replay", async () => {
-    const [owner, verifier, player, funder] = await ethers.getSigners();
+    const [, verifier, player, funder] = await ethers.getSigners();
     const Token = await ethers.getContractFactory("CoinToken");
     const token = await Token.deploy();
     await token.deployed();
@@ -53,7 +53,7 @@ describe("HoarderopolyRewards", () => {
   });
 
   it("rejects a reward above the configured per-match cap", async () => {
-    const [owner, verifier, player] = await ethers.getSigners();
+    const [, verifier, player] = await ethers.getSigners();
     const Token = await ethers.getContractFactory("CoinToken");
     const token = await Token.deploy();
     await token.deployed();
