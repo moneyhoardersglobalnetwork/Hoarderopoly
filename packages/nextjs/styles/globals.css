@@ -1,6 +1,7 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root,
 [data-theme] {
@@ -218,7 +219,6 @@ p {
   width: 70px;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 :root{--hb-bg:#080d14;--hb-panel:#121c27;--hb-line:#ffffff14;--hb-gold:#f4bf55;--hb-muted:#8d9baa}
 body{background:var(--hb-bg)!important;color:#f6f8fb;font-family:'DM Sans',sans-serif}
 .hoard-app{max-width:1540px;margin:auto;padding:0 34px 26px;color:#f6f8fb}
