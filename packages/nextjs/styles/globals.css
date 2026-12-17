@@ -254,3 +254,51 @@ body{background:var(--hb-bg)!important;color:#f6f8fb;font-family:'DM Sans',sans-
 .hoard-bag{display:flex;align-items:center;justify-content:center;width:100%;height:200px;position:relative}.hoard-bag img{width:190px;height:205px;object-fit:contain;filter:drop-shadow(0 14px 12px #000a)}
 .hoard-board-center>div img{width:clamp(48px,7vw,95px);height:clamp(54px,8vw,108px);object-fit:contain;filter:drop-shadow(0 8px 9px #0009)}
 @media(max-width:700px){.hoard-bag img{width:155px;height:170px}.hoard-board-center>div img{width:48px;height:56px}}
+
+
+/* Forty-space perimeter board */
+.hoard-grid-40{grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(52px,1fr));aspect-ratio:1.08/1;gap:3px}
+.hoard-grid-40 .hoard-board-center{grid-column:2/11;grid-row:2/11;border-radius:10px}
+.hoard-grid-40 .hoard-tile{padding:5px 3px;min-width:0}
+.hoard-grid-40 .hoard-tile>i{font-size:clamp(12px,1.6vw,22px);margin:2px 0}
+.hoard-grid-40 .hoard-tile>b{font-size:clamp(5px,.65vw,8px);line-height:1.12;max-width:95%}
+.hoard-grid-40 .hoard-tile>small{font-size:clamp(4px,.48vw,6px);margin-top:3px}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical{writing-mode:vertical-rl;transform:none;flex-direction:row;gap:4px;padding:4px 2px}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical>i{font-size:clamp(11px,1.25vw,17px);margin:0}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical>b{font-size:clamp(5px,.58vw,7px);max-height:68%;overflow:hidden}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical>small{font-size:5px;writing-mode:horizontal-tb}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical>u{top:3px;right:3px}
+.hoard-grid-40 .hoard-tile.hoard-side-vertical .hoard-occupants{bottom:2px;left:2px;writing-mode:horizontal-tb}
+.hoard-grid-40 .hoard-tile>label{font-size:5px}
+.hoard-grid-40 .hoard-board-center>div img{width:clamp(65px,10vw,135px);height:clamp(75px,11vw,145px)}
+.hoard-grid-40 .hoard-board-center h3{font-size:clamp(28px,4.2vw,54px)}
+.hoard-grid-40 .hoard-board-center>small{font-size:8px}
+.hoard-grid-40 .hoard-board-center p{font-size:8px}
+.hoard-grid-40 .hoard-board-center section b{width:32px;height:32px}
+@media(max-width:900px){
+ .hoard-grid-40{grid-template-rows:repeat(11,minmax(40px,1fr));gap:2px}
+ .hoard-grid-40 .hoard-tile>i{font-size:12px}
+ .hoard-grid-40 .hoard-tile>b{font-size:5px}
+ .hoard-grid-40 .hoard-tile>small{font-size:4px}
+ .hoard-grid-40 .hoard-tile.hoard-side-vertical{gap:2px}
+ .hoard-grid-40 .hoard-tile.hoard-side-vertical>b{font-size:4px}
+ .hoard-grid-40 .hoard-board-center h3{font-size:25px}
+ .hoard-grid-40 .hoard-board-center>small{font-size:5px}
+ .hoard-grid-40 .hoard-board-center p{font-size:5px}
+ .hoard-grid-40 .hoard-board-center section b{width:22px;height:22px}
+}
+@media(max-width:560px){
+ .hoard-grid-40{grid-template-rows:repeat(11,minmax(28px,1fr));gap:1px}
+ .hoard-grid-40 .hoard-tile{padding:2px 1px}
+ .hoard-grid-40 .hoard-tile>i{font-size:9px}
+ .hoard-grid-40 .hoard-tile>b{font-size:4px}
+ .hoard-grid-40 .hoard-tile>small{font-size:3px}
+ .hoard-grid-40 .hoard-tile.hoard-side-vertical>i{font-size:9px}
+ .hoard-grid-40 .hoard-tile.hoard-side-vertical>b{font-size:3px}
+ .hoard-grid-40 .hoard-tile.hoard-side-vertical>small{font-size:3px}
+ .hoard-grid-40 .hoard-occupants i{width:9px;height:9px;font-size:5px}
+ .hoard-grid-40 .hoard-board-center>div img{width:48px;height:56px}
+ .hoard-grid-40 .hoard-board-center h3{font-size:16px}
+ .hoard-grid-40 .hoard-board-center>small,.hoard-grid-40 .hoard-board-center p{font-size:4px}
+ .hoard-grid-40 .hoard-board-center section b{width:15px;height:15px;font-size:8px}
+}
