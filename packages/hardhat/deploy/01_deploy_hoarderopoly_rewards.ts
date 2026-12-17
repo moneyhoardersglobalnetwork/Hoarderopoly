@@ -10,15 +10,16 @@ import { ethers } from "hardhat";
 const deployHoarderopolyRewards: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
   const tokenAddress = process.env.BOP_TOKEN_ADDRESS;
   const rewardSigner = process.env.HOARDEROPOLY_REWARD_SIGNER;
-  if (!tokenAddress || !rewardSigner) {
-    console.log("Skipping HoarderopolyRewards: set BOP_TOKEN_ADDRESS and HOARDEROPOLY_REWARD_SIGNER to deploy.");
+  const maximumBaseUnits = process.env.HOARDEROPOLY_MAX_REWARD_BASE_UNITS;
+  if (!tokenAddress || !rewardSigner || !maximumBaseUnits) {
+    console.log("Skipping HoarderopolyRewards: set BOP_TOKEN_ADDRESS, HOARDEROPOLY_REWARD_SIGNER and HOARDEROPOLY_MAX_REWARD_BASE_UNITS to deploy.");
     return;
   }
   if (!ethers.utils.isAddress(tokenAddress) || !ethers.utils.isAddress(rewardSigner)) {
     throw new Error("BOP_TOKEN_ADDRESS and HOARDEROPOLY_REWARD_SIGNER must be valid addresses.");
   }
   const { deployer } = await hre.getNamedAccounts();
-  const maximum = ethers.utils.parseEther(process.env.HOARDEROPOLY_MAX_REWARD_BOP || "25");
+  const maximum = ethers.BigNumber.from(maximumBaseUnits);
   await hre.deployments.deploy("HoarderopolyRewards", {
     from: deployer,
     args: [tokenAddress, rewardSigner, maximum],
