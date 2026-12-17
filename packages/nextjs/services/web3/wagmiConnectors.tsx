@@ -5,7 +5,6 @@ import {
   ledgerWallet,
   metaMaskWallet,
   rainbowWallet,
-  walletConnectWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
@@ -47,7 +46,7 @@ export const appChains = configureChains(
 const walletsOptions = { chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId };
 const wallets = [
   metaMaskWallet({ ...walletsOptions, shimDisconnect: true }),
-  walletConnectWallet(walletsOptions),
+  ...(scaffoldConfig.walletConnectProjectId ? [walletConnectWallet(walletsOptions)] : []),
   ledgerWallet(walletsOptions),
   braveWallet(walletsOptions),
   coinbaseWallet({ ...walletsOptions, appName: "scaffold-eth-2" }),
