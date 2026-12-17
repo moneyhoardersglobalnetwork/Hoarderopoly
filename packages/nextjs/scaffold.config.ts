@@ -24,8 +24,8 @@ const scaffoldConfig = {
   alchemyApiKey: process.env.NEXT_PUBLIC_ALCHEMY_API_KEY || "oKxs-03sij-U_N0iOlrSsZFr29-IqbuF",
 
   // WalletConnect is optional. Supply your own project ID to enable its QR/mobile connector.
-  // Create one at https://cloud.walletconnect.com and store it in .env.local or deployment env.
-  walletConnectProjectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID || "",
+  // Create one at https://cloud.reown.com and store it in .env.local or deployment env.
+  walletConnectProjectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID?.trim() || "",
 
   // Only show the Burner Wallet when running on hardhat network
   onlyLocalBurnerWallet: true,

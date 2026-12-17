@@ -1,5 +1,5 @@
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
-import { braveWallet, metaMaskWallet } from "@rainbow-me/rainbowkit/wallets";
+import { braveWallet, metaMaskWallet, rainbowWallet, walletConnectWallet } from "@rainbow-me/rainbowkit/wallets";
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
 import { alchemyProvider } from "wagmi/providers/alchemy";
@@ -35,14 +35,29 @@ export const appChains = configureChains(
   },
 );
 
-/**
- * Keep the default wallet list usable without requiring a WalletConnect Cloud
- * project ID. WalletConnect-based wallets (Rainbow, Ledger, and WalletConnect)
- * can be added back once the deployment supplies its own project ID.
- */
+const hasWalletConnectProjectId = scaffoldConfig.walletConnectProjectId.length > 0;
+
 const wallets = [
-  metaMaskWallet({ chains: appChains.chains, shimDisconnect: true }),
+  metaMaskWallet(
+    hasWalletConnectProjectId
+      ? {
+          chains: appChains.chains,
+          projectId: scaffoldConfig.walletConnectProjectId,
+          shimDisconnect: true,
+        }
+      : {
+          chains: appChains.chains,
+          walletConnectVersion: "1",
+          shimDisconnect: true,
+        },
+  ),
   braveWallet({ chains: appChains.chains }),
+  ...(hasWalletConnectProjectId
+    ? [
+        rainbowWallet({ chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId }),
+        walletConnectWallet({ chains: appChains.chains, projectId: scaffoldConfig.walletConnectProjectId }),
+      ]
+    : []),
   ...(configuredNetwork.id === chains.hardhat.id || !onlyLocalBurnerWallet
     ? [burnerWalletConfig({ chains: [appChains.chains[0]] })]
     : []),
@@ -51,15 +66,9 @@ const wallets = [
 /**
  * wagmi connectors for the wagmi context
  */
-export const wagmiConnectors = connectorsForWallets(
-  [
-    {
-      groupName: "Supported Wallets",
-      wallets,
-    },
-  ],
+export const wagmiConnectors = connectorsForWallets([
   {
-    appName: "Hoarderopoly",
-    projectId: scaffoldConfig.walletConnectProjectId,
+    groupName: "Supported Wallets",
+    wallets,
   },
-);
+]);
